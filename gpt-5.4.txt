@@ -1,0 +1,636 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `94e37639-0e45-4920-b23f-22112ddd2251`  
+> - **Started:** 4/23/2026, 1:55:29 AM  
+> - **Duration:** 58s  
+> - **Exported:** 4/23/2026, 1:56:28 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_86006799.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and repo context first so I can make the right change without guessing.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_86006799.txt.**
+
+/tmp/prompt_86006799.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo  (read & edit files here)
+8. - Docker container: bugbash-0b57e170  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## String fields silently accepting numbers after upgrade
+12. 
+13. Hi, I just updated marshmallow to the latest version and noticed something odd in my application. I have a schema that validates user input from a JSON API, and one of my string fields is now accepting integer and float values without complaining.
+14. 
+15. Before the upgrade, if someone sent `{"name": 42}` in the request body, marshmallow would correctly flag it as invalid. Now it just silently converts the number to a string and lets it through. This is a problem for us because we rely on marshmallow to catch these type mismatches before data reaches our database layer.
+16. 
+17. I first noticed it in our integration tests — a test that was checking that our API returns a 400 error when you pass a number where a string is expected started passing with a 200 instead. Took me a while to narrow it down to marshmallow because I assumed it was something in our request handling middleware.
+18. 
+19. I'm on Python 3.10 with the latest marshmallow from PyPI. I tried rolling back to the previous version and the validation works as expected there.
+20. 
+21. Is this an intentional change? I didn't see anything in the changelog about relaxing type checking for string fields. If it was intentional, is there a way to get the old strict behavior back? We really need string fields to reject non-string inputs.
+22. 
+23. This might be related to some kind of type coercion improvement? I know some serialization libraries try to be helpful by auto-converting types, but we specifically chose marshmallow because it was strict about types.
+24. 
+25. Thanks!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-0b57e170 bash -c "cd /repo && pip install -e '.[dev]'"
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-0b57e170 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-0b57e170 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/case_metadata.json.**
+
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/case_metadata.json
+
+```
+File too large to read at once (118.6 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue summary; next I’m tracing the `String` field implementation and nearby deserialization helpers to find where coercion changed.
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class String|class Str|_deserialize|str\\(|text_type|ensure_text_type|bytearray|bytes",
+  "path": "/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>72 lines</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/schema.py:281:        bytes: ma_fields.String,
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/schema.py:597:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/schema.py:631:                    self._deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/schema.py:741:        s: str | bytes | bytearray,
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/schema.py:892:            result = self._deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:25:    return isinstance(obj, Sequence) and not isinstance(obj, (str, bytes))
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:77:def ensure_text_type(val: str | bytes | bytearray | memoryview) -> str:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:80:    Handles ``str``, ``bytes``, ``bytearray``, and ``memoryview`` inputs.
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:81:    For ``bytes``, ``bytearray``, and ``memoryview``, decodes using UTF-8.
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:84:        Added support for ``bytearray`` and ``memoryview`` types.
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:87:        val = bytes(val).decode("utf-8")
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:88:    elif isinstance(val, (bytes, bytearray)):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py:90:    return str(val)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:301:        if isinstance(msg, (str, bytes)):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:392:        output = self._deserialize(value, attr, data, **kwargs)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:428:                    return str(value).title()
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:438:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:599:                elif not isinstance(nested, (str, bytes)):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:650:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:658:        """Same as :meth:`Field._deserialize` with additional ``partial`` argument.
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:723:    def _deserialize(self, value, attr, data, partial=None, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:780:    def _deserialize(self, value, attr, data, **kwargs) -> list[_InternalT | None]:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:866:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:894:class String(Field[str]):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:909:        return utils.ensure_text_type(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:911:    def _deserialize(self, value, attr, data, **kwargs) -> str:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:912:        if not isinstance(value, (str, bytes, bytearray, memoryview, int, float)):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:915:            return utils.ensure_text_type(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:931:            if isinstance(value, bytes) and len(value) == 16:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:932:                return uuid.UUID(bytes=value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:940:        return str(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:942:    def _deserialize(self, value, attr, data, **kwargs) -> uuid.UUID:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:994:        return str(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1003:    def _deserialize(self, value, attr, data, **kwargs) -> _NumT:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1131:        num = decimal.Decimal(str(value))
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1224:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1269:        # or ``_deserialize`` methods. This allows a Schema to dynamically set the
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1290:    def _deserialize(self, value, attr, data, **kwargs) -> _D:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1380:    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1381:        ret = super()._deserialize(value, attr, data, **kwargs)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1417:    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1418:        ret = super()._deserialize(value, attr, data, **kwargs)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1572:    def _deserialize(self, value, attr, data, **kwargs) -> dt.timedelta:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1686:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1829:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1834:                utils.ensure_text_type(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1891:    def _deserialize(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1896:                utils.ensure_text_type(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1954:                str(self.field._serialize(m, None, None)) for m in enum.__members__
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1969:                str(self.field._serialize(m.value, None, None)) for m in enum
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1983:    def _deserialize(self, value, attr, data, **kwargs) -> _EnumT:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:1986:        val = self.field._deserialize(value, attr, data, **kwargs)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2028:        self._deserialize_method = None
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2037:            self._deserialize_method = utils.callable_or_raise(
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2048:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2049:        if self._deserialize_method is not None:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2050:            return self._deserialize_method(value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2101:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py:2139:    def _deserialize(self, value, *args, **kwargs) -> _ContantT:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/types.py:53:        self, s: str | bytes | bytearray, *args: typing.Any, **kwargs: typing.Any
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:495:        regex: str | bytes | re.Pattern[str] | re.Pattern[bytes],
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:501:            re.compile(regex, flags) if isinstance(regex, (str, bytes)) else regex
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:508:    def _format_error(self, value: str | bytes) -> str:
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:515:    def __call__(self, value: bytes) -> bytes: ...
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:570:        self.values_text = ", ".join(str(each) for each in self.iterable)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:608:        self.choices_text = ", ".join(str(choice) for choice in self.choices)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:610:        self.labels_text = ", ".join(str(label) for label in self.labels)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:641:            of an attribute of the choice objects. Defaults to `str()`.
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:676:        value_text = ", ".join(str(val) for val in value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/validate.py:701:        value_text = ", ".join(str(val) for val in value)
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/exceptions.py:37:        self.messages = [message] if isinstance(message, (str, bytes)) else message
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/exceptions.py:65:class StringNotCollectionError(MarshmallowError, TypeError):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `bash`
+
+**Run targeted baseline pytest in container**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo && docker run --rm -v "$(pwd)":/repo -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+I found the likely regression already: `fields.String._deserialize` is explicitly allowing `int` and `float`. I’m reading the surrounding code and checking how the container is wired here so I can patch and validate cleanly.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py (lines 880-930)
+
+<details>
+<summary>51 lines</summary>
+
+```
+880. 
+881.         for idx, (field, each) in enumerate(zip(self.tuple_fields, value, strict=True)):
+882.             try:
+883.                 result.append(field.deserialize(each, **kwargs))
+884.             except ValidationError as error:
+885.                 if error.valid_data is not None:
+886.                     result.append(error.valid_data)
+887.                 errors.update({idx: error.messages})
+888.         if errors:
+889.             raise ValidationError(errors, valid_data=result)
+890. 
+891.         return tuple(result)
+892. 
+893. 
+894. class String(Field[str]):
+895.     """A string field.
+896. 
+897.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+898.     """
+899. 
+900.     #: Default error messages.
+901.     default_error_messages = {
+902.         "invalid": "Not a valid string.",
+903.         "invalid_utf8": "Not a valid utf-8 string.",
+904.     }
+905. 
+906.     def _serialize(self, value, attr, obj, **kwargs) -> str | None:
+907.         if value is None:
+908.             return None
+909.         return utils.ensure_text_type(value)
+910. 
+911.     def _deserialize(self, value, attr, data, **kwargs) -> str:
+912.         if not isinstance(value, (str, bytes, bytearray, memoryview, int, float)):
+913.             raise self.make_error("invalid")
+914.         try:
+915.             return utils.ensure_text_type(value)
+916.         except UnicodeDecodeError as error:
+917.             raise self.make_error("invalid_utf8") from error
+918. 
+919. 
+920. class UUID(Field[uuid.UUID]):
+921.     """A UUID field."""
+922. 
+923.     #: Default error messages.
+924.     default_error_messages = {"invalid_uuid": "Not a valid UUID."}
+925. 
+926.     def _validated(self, value) -> uuid.UUID:
+927.         """Format the value or raise a :exc:`ValidationError` if an error occurs."""
+928.         if isinstance(value, uuid.UUID):
+929.             return value
+930.         try:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py.**
+
+/tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/utils.py (lines 70-95)
+
+<details>
+<summary>26 lines</summary>
+
+```
+70.     return value.timestamp()
+71. 
+72. 
+73. def timestamp_ms(value: dt.datetime) -> float:
+74.     return timestamp(value) * 1000
+75. 
+76. 
+77. def ensure_text_type(val: str | bytes | bytearray | memoryview) -> str:
+78.     """Convert a value to a text string.
+79. 
+80.     Handles ``str``, ``bytes``, ``bytearray``, and ``memoryview`` inputs.
+81.     For ``bytes``, ``bytearray``, and ``memoryview``, decodes using UTF-8.
+82. 
+83.     .. versionchanged:: 4.4.0
+84.         Added support for ``bytearray`` and ``memoryview`` types.
+85.     """
+86.     if isinstance(val, memoryview):
+87.         val = bytes(val).decode("utf-8")
+88.     elif isinstance(val, (bytes, bytearray)):
+89.         val = val.decode("utf-8")
+90.     return str(val)
+91. 
+92. 
+93. def pluck(dictlist: list[dict[str, typing.Any]], key: str):
+94.     """Extracts a list of dictionary values from a list of dictionaries.
+95.     ::
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `bash`
+
+**Inspect container environment**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo && printf 'DEPS_IMAGE=%s\n' "$DEPS_IMAGE" && docker ps --format '{{.Names}}' | cat
+
+```
+DEPS_IMAGE=
+bugbash-651df57c
+bugbash-c470181e
+bugbash-0b57e170
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+The container image env var isn’t set here, but the task prompt provided a live test container, so I’m using that path for validation. The code path still points to a narrow fix in `fields.String`.
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `bash`
+
+**Run targeted baseline pytest via docker exec**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo && docker exec bugbash-0b57e170 bash -lc 'cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs'
+
+<details>
+<summary>71 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string FAILED
+
+=================================== FAILURES ===================================
+________ TestFieldDeserialization.test_enum_field_by_symbol_not_string _________
+
+self = <fields.Enum(dump_default=<marshmallow.missing>, attribute=None, validate=None, required=False, load_only=False, dump_...d.', 'null': 'Field may not be null.', 'validator_failed': 'Invalid value.', 'unknown': 'Must be one of: {choices}.'})>
+value = 12, attr = None, data = None, kwargs = {}, val = '12'
+
+    def _deserialize(self, value, attr, data, **kwargs) -> _EnumT:
+        if isinstance(value, self.enum):
+            return value
+        val = self.field._deserialize(value, attr, data, **kwargs)
+        if self.by_value:
+            try:
+                return self.enum(val)
+            except ValueError as error:
+                raise self.make_error("unknown", choices=self.choices_text) from error
+        try:
+>           ret = self.enum[val]
+
+src/marshmallow/fields.py:1993: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <enum 'GenderEnum'>, name = '12'
+
+    def __getitem__(cls, name):
+>       return cls._member_map_[name]
+E       KeyError: '12'
+
+/usr/local/lib/python3.10/enum.py:440: KeyError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_deserialization.TestFieldDeserialization object at 0x7a5070789000>
+
+    def test_enum_field_by_symbol_not_string(self):
+        field = fields.Enum(GenderEnum)
+        with pytest.raises(ValidationError, match="Not a valid string."):
+>           field.deserialize(12)
+
+tests/test_deserialization.py:1219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/marshmallow/fields.py:392: in deserialize
+    output = self._deserialize(value, attr, data, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fields.Enum(dump_default=<marshmallow.missing>, attribute=None, validate=None, required=False, load_only=False, dump_...d.', 'null': 'Field may not be null.', 'validator_failed': 'Invalid value.', 'unknown': 'Must be one of: {choices}.'})>
+value = 12, attr = None, data = None, kwargs = {}, val = '12'
+
+    def _deserialize(self, value, attr, data, **kwargs) -> _EnumT:
+        if isinstance(value, self.enum):
+            return value
+        val = self.field._deserialize(value, attr, data, **kwargs)
+        if self.by_value:
+            try:
+                return self.enum(val)
+            except ValueError as error:
+                raise self.make_error("unknown", choices=self.choices_text) from error
+        try:
+            ret = self.enum[val]
+        except KeyError as error:
+>           raise self.make_error("unknown", choices=self.choices_text) from error
+E           marshmallow.exceptions.ValidationError: Must be one of: male, female, non_binary.
+
+src/marshmallow/fields.py:1995: ValidationError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_deserialization.TestFieldDeserialization object at 0x7a5070789000>
+
+    def test_enum_field_by_symbol_not_string(self):
+        field = fields.Enum(GenderEnum)
+>       with pytest.raises(ValidationError, match="Not a valid string."):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Not a valid string.'
+E         Actual message: 'Must be one of: male, female, non_binary.'
+
+tests/test_deserialization.py:1218: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.96s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### 💬 Copilot
+
+The failing path confirms it: numeric input is getting coerced to text before higher-level validators ever see it. I’m tightening `String._deserialize` back to string-like inputs only, keeping the newer byte-oriented types intact.
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py\n@@\n     def _deserialize(self, value, attr, data, **kwargs) -> str:\n-        if not isinstance(value, (str, bytes, bytearray, memoryview, int, float)):\n+        if not isinstance(value, (str, bytes, bytearray, memoryview)):\n             raise self.make_error(\"invalid\")\n         try:\n             return utils.ensure_text_type(value)\n         except UnicodeDecodeError as error:\n             raise self.make_error(\"invalid_utf8\") from error\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo/src/marshmallow/fields.py
+```
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `bash`
+
+**Run targeted pytest after fix**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo && docker exec bugbash-0b57e170 bash -lc 'cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs'
+
+<details>
+<summary>16 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string PASSED
+tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type PASSED
+tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item PASSED
+tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization PASSED
+tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization PASSED
+tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization PASSED
+tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization PASSED
+tests/test_schema.py::test_load_resets_error_fields PASSED
+
+============================== 8 passed in 0.09s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+The targeted regression suite is green. I’m grabbing the final diff now so the patch is explicit and complete.
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_gpt-5.4_t5_gutmr/repo && git --no-pager diff -- src/marshmallow/fields.py
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index c6fd17d..310c243 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -909,7 +909,7 @@ class String(Field[str]):
+         return utils.ensure_text_type(value)
+ 
+     def _deserialize(self, value, attr, data, **kwargs) -> str:
+-        if not isinstance(value, (str, bytes, bytearray, memoryview, int, float)):
++        if not isinstance(value, (str, bytes, bytearray, memoryview)):
+             raise self.make_error("invalid")
+         try:
+             return utils.ensure_text_type(value)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `String._deserialize` by restoring strict deserialization for string fields: it now accepts only string-like inputs (`str`, `bytes`, `bytearray`, `memoryview`) and no longer silently coerces `int` or `float` values.
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index c6fd17d..310c243 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -909,7 +909,7 @@ class String(Field[str]):
+         return utils.ensure_text_type(value)
+ 
+     def _deserialize(self, value, attr, data, **kwargs) -\> str:
+-        if not isinstance(value, (str, bytes, bytearray, memoryview, int, float)):
++        if not isinstance(value, (str, bytes, bytearray, memoryview)):
+             raise self.make_error("invalid")
+         try:
+             return utils.ensure_text_type(value)
+```
+
+
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

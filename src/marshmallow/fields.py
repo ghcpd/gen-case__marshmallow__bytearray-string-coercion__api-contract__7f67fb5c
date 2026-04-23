@@ -909,7 +909,7 @@ class String(Field[str]):
         return utils.ensure_text_type(value)
 
     def _deserialize(self, value, attr, data, **kwargs) -> str:
-        if not isinstance(value, (str, bytes, bytearray, memoryview, int, float)):
+        if not isinstance(value, (str, bytes, bytearray, memoryview)):
             raise self.make_error("invalid")
         try:
             return utils.ensure_text_type(value)
