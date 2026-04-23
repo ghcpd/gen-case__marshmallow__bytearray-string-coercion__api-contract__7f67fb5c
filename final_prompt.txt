@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: marshmallow-code/marshmallow
+- Local repo: /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_goldeneye_nf1pzyds/repo  (read & edit files here)
+- Docker container: bugbash-195bdf68  (test here, repo mounted at /repo)
+
+## Problem Statement
+## String fields silently accepting numbers after upgrade
+
+Hi, I just updated marshmallow to the latest version and noticed something odd in my application. I have a schema that validates user input from a JSON API, and one of my string fields is now accepting integer and float values without complaining.
+
+Before the upgrade, if someone sent `{"name": 42}` in the request body, marshmallow would correctly flag it as invalid. Now it just silently converts the number to a string and lets it through. This is a problem for us because we rely on marshmallow to catch these type mismatches before data reaches our database layer.
+
+I first noticed it in our integration tests — a test that was checking that our API returns a 400 error when you pass a number where a string is expected started passing with a 200 instead. Took me a while to narrow it down to marshmallow because I assumed it was something in our request handling middleware.
+
+I'm on Python 3.10 with the latest marshmallow from PyPI. I tried rolling back to the previous version and the validation works as expected there.
+
+Is this an intentional change? I didn't see anything in the changelog about relaxing type checking for string fields. If it was intentional, is there a way to get the old strict behavior back? We really need string fields to reject non-string inputs.
+
+This might be related to some kind of type coercion improvement? I know some serialization libraries try to be helpful by auto-converting types, but we specifically chose marshmallow because it was strict about types.
+
+Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-195bdf68 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_goldeneye_nf1pzyds/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-195bdf68 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_goldeneye_nf1pzyds/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_goldeneye_nf1pzyds/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-195bdf68 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_symbol_not_string tests/test_deserialization.py::TestFieldDeserialization::test_enum_field_by_value_field_wrong_type tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_invalid_item tests/test_deserialization.py::TestFieldDeserialization::test_string_field_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_value_deserialization tests/test_schema.py::test_load_resets_error_fields -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__bytearray-string-coercion__api-contract__7f67fb5c_goldeneye_nf1pzyds/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
